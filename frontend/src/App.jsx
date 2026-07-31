@@ -7,7 +7,7 @@ import Navbar from "./components/Navbar";
 import SplashPage from "./components/SplashPage";
 import "./App.css";
 
-const BACKEND_URL = "http://127.0.0.1:5000";
+const BACKEND_URL = "https://cat-food-capstone.onrender.com";
 const API_URL = BACKEND_URL + "/api/cat_foods";
 
 function App() {
