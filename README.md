@@ -48,7 +48,7 @@ Open the local URL shown in the terminal, usually `http://localhost:5173`.
 ## Hosting
 
 - Backend: https://cat-food-capstone.onrender.com
-- Frontend: pending deployment
+- Frontend: https://did8lx6x2wqaq.cloudfront.net
 
 ## Database Table
 
