@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Box, Container, Typography } from "@mui/material";
 import { Route, Routes } from "react-router-dom";
 import CatFoodForm from "./components/CatFoodForm";
 import CatFoodList from "./components/CatFoodList";
@@ -145,16 +146,17 @@ function App() {
   }
 
   return (
-    <main>
-      <header>
-        <h1>Purrfect Menu</h1>
-        <p>Track feeding records, reactions, and foods to avoid.</p>
+    <Box component="main" className="app-shell">
+      <Container maxWidth="xl">
+        <header className="site-header">
+        <Typography variant="h4" component="h1">
+          Purrfect Menu
+        </Typography>
+        <Navbar />
       </header>
 
-      {message && <p>{message}</p>}
-      {error && <p>{error}</p>}
-
-      <Navbar />
+      {message && <p className="message">{message}</p>}
+      {error && <p className="error-message">{error}</p>}
 
       <Routes>
         <Route path="/" element={<Home foods={foods} />} />
@@ -172,7 +174,8 @@ function App() {
           }
         />
       </Routes>
-    </main>
+      </Container>
+    </Box>
   );
 }
 

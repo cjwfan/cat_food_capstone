@@ -1,18 +1,31 @@
-function Home({ foods }) {
-  const reactionFoods = foods.filter((food) => food.had_reaction);
-  const retiredFoods = foods.filter((food) => food.retired);
+import { Box, Typography } from "@mui/material";
+import { Link } from "react-router-dom";
+import heroImage from "../assets/purrfect-menu-hero.png";
 
+function Home() {
   return (
-    <section>
-      <h2>Home</h2>
-      <p>
-        Purrfect Menu tracks each feeding event so you can compare foods,
-        reactions, notes, and foods you may not want to buy again.
-      </p>
-      <p>Total records: {foods.length}</p>
-      <p>Reaction records: {reactionFoods.length}</p>
-      <p>Retired records: {retiredFoods.length}</p>
-    </section>
+    <Box component="section" className="home-hero">
+      <img src={heroImage} alt="Curious black cat near cat food bowls" />
+      <div className="hero-content">
+        <Typography variant="h2" component="h2">
+          Purrfect <span>Menu</span>
+        </Typography>
+        <Typography className="hero-copy">
+          Track what gets loved, left behind, or linked to reactions.
+        </Typography>
+
+        <div className="hero-actions">
+          <Link className="hero-card cyan-card" to="/create">
+            <span>Log a Feeding</span>
+            <span aria-hidden="true">-&gt;</span>
+          </Link>
+          <Link className="hero-card gold-card" to="/records">
+            <span>View Saved Records</span>
+            <span aria-hidden="true">-&gt;</span>
+          </Link>
+        </div>
+      </div>
+    </Box>
   );
 }
 

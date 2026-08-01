@@ -1,12 +1,19 @@
+import { Button, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
 
 function Navbar() {
   return (
-    <nav>
-      <Link to="/">Home</Link>
-      <Link to="/create">Add Record</Link>
-      <Link to="/records">Saved Records</Link>
-    </nav>
+    <Stack direction="row" spacing={1} component="nav">
+      <Button component={Link} to="/" className="nav-link">
+        Home
+      </Button>
+      <Button component={Link} to="/create" className="nav-link">
+        Add Feeding
+      </Button>
+      <Button component={Link} to="/records" className="nav-link">
+        Saved Records
+      </Button>
+    </Stack>
   );
 }
 

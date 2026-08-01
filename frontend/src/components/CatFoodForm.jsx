@@ -1,5 +1,17 @@
+import {
+  Box,
+  Button,
+  Checkbox,
+  FormControlLabel,
+  MenuItem,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import addFeedingScene from "../assets/add-feeding-scene.png";
 
 function CatFoodForm({ addFood }) {
   const navigate = useNavigate();
@@ -46,103 +58,109 @@ function CatFoodForm({ addFood }) {
   }
 
   return (
-    <section>
-      <h2>Add Feeding Record</h2>
+    <Box component="section" className="add-page">
+      <Paper className="form-card">
+        <Typography variant="h4" component="h2">
+          Add Feeding Record
+        </Typography>
 
-      <form onSubmit={handleSubmit}>
-        <label>
-          Food Name
-          <input
-            value={foodName}
-            onChange={(event) => setFoodName(event.target.value)}
-          />
-        </label>
+        <form onSubmit={handleSubmit}>
+          <Stack spacing={2}>
+            <TextField
+              label="Food Name"
+              value={foodName}
+              onChange={(event) => setFoodName(event.target.value)}
+            />
+            <TextField
+              label="Brand"
+              value={brand}
+              onChange={(event) => setBrand(event.target.value)}
+            />
+            <TextField
+              select
+              label="Food Type"
+              value={foodType}
+              onChange={(event) => setFoodType(event.target.value)}
+            >
+              <MenuItem value="Wet">Wet</MenuItem>
+              <MenuItem value="Dry">Dry</MenuItem>
+              <MenuItem value="Treat">Treat</MenuItem>
+              <MenuItem value="Other">Other</MenuItem>
+            </TextField>
+            <TextField
+              select
+              label="Amount Eaten"
+              value={amountEaten}
+              onChange={(event) => setAmountEaten(event.target.value)}
+            >
+              <MenuItem value="All">All</MenuItem>
+              <MenuItem value="Most">Most</MenuItem>
+              <MenuItem value="Some">Some</MenuItem>
+              <MenuItem value="None">None</MenuItem>
+            </TextField>
+            <TextField
+              label="Feeding Time"
+              type="datetime-local"
+              value={feedingTime}
+              onChange={(event) => setFeedingTime(event.target.value)}
+              slotProps={{ inputLabel: { shrink: true } }}
+            />
 
-        <label>
-          Brand
-          <input
-            value={brand}
-            onChange={(event) => setBrand(event.target.value)}
-          />
-        </label>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={hadReaction}
+                  onChange={(event) => setHadReaction(event.target.checked)}
+                />
+              }
+              label="Had a reaction"
+            />
 
-        <label>
-          Food Type
-          <select
-            value={foodType}
-            onChange={(event) => setFoodType(event.target.value)}
-          >
-            <option value="">Select food type</option>
-            <option value="Wet">Wet</option>
-            <option value="Dry">Dry</option>
-            <option value="Treat">Treat</option>
-            <option value="Other">Other</option>
-          </select>
-        </label>
+            {hadReaction && (
+              <>
+                <TextField
+                  label="Symptoms"
+                  value={symptoms}
+                  onChange={(event) => setSymptoms(event.target.value)}
+                />
+                <TextField
+                  label="Other Symptom"
+                  value={otherSymptom}
+                  onChange={(event) => setOtherSymptom(event.target.value)}
+                />
+                <TextField
+                  label="Notes"
+                  value={notes}
+                  onChange={(event) => setNotes(event.target.value)}
+                  multiline
+                  rows={4}
+                />
+              </>
+            )}
 
-        <label>
-          Amount Eaten
-          <select
-            value={amountEaten}
-            onChange={(event) => setAmountEaten(event.target.value)}
-          >
-            <option value="">Select amount eaten</option>
-            <option value="All">All</option>
-            <option value="Most">Most</option>
-            <option value="Some">Some</option>
-            <option value="None">None</option>
-          </select>
-        </label>
+            <Button type="submit" variant="contained" className="primary-action">
+              Save Feeding Record
+            </Button>
+          </Stack>
+        </form>
+      </Paper>
 
-        <label>
-          Feeding Time
-          <input
-            type="datetime-local"
-            value={feedingTime}
-            onChange={(event) => setFeedingTime(event.target.value)}
-          />
-        </label>
-
-        <label>
-          <input
-            type="checkbox"
-            checked={hadReaction}
-            onChange={(event) => setHadReaction(event.target.checked)}
-          />
-          Had a reaction
-        </label>
-
-        {hadReaction && (
-          <>
-            <label>
-              Symptoms
-              <input
-                value={symptoms}
-                onChange={(event) => setSymptoms(event.target.value)}
-              />
-            </label>
-
-            <label>
-              Other Symptom
-              <input
-                value={otherSymptom}
-                onChange={(event) => setOtherSymptom(event.target.value)}
-              />
-            </label>
-
-            <label>
-              Notes
-              <textarea
-                value={notes}
-                onChange={(event) => setNotes(event.target.value)}
-              />
-            </label>
-          </>
-        )}
-
-        <button type="submit">Save Feeding Record</button>
-      </form>
-    </section>
+      <aside className="side-story">
+        <img
+          src={addFeedingScene}
+          alt="Black cat waiting while food is prepared"
+        />
+        <div>
+          <Typography variant="h5" component="h3">
+            Feeding Time
+          </Typography>
+          <Typography>
+            Log each meal while the details are fresh, especially what was left
+            behind and whether anything changed afterward.
+          </Typography>
+        </div>
+      </aside>
+    </Box>
   );
 }
 
